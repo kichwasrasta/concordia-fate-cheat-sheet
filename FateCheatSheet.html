@@ -26,7 +26,7 @@
 
     @page {
       size: 17in 11in;
-      margin: 0.2in;
+      margin: 0;
     }
 
     * {
@@ -48,16 +48,16 @@
     /* 17×11 in spread with full-bleed parchment background */
     .spread {
       position: relative;
-      width: 16.6in;
-      height: 10.6in;
+      width: 17in;
+      height: 11in;
       display: grid;
-      grid-template-columns: 8.24in 0.12in 8.24in;
+      grid-template-columns: 8.44in 0.12in 8.44in;
       background:
         url("assets/parchment-bg.jpg") center center / cover no-repeat,
         radial-gradient(circle at 24% 12%, rgba(232, 197, 116, 0.2), transparent 46%),
         radial-gradient(circle at 76% 12%, rgba(232, 197, 116, 0.2), transparent 44%),
         linear-gradient(180deg, var(--parchment), var(--parchment-2));
-      border: 3px solid var(--gold);
+      border: none;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
       overflow: hidden;
     }
@@ -75,98 +75,10 @@
       overflow: hidden;
     }
 
-    .spine-vine {
-      position: absolute;
-      top: 0.55in;
-      bottom: 0.55in;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0.16in;
-      height: calc(100% - 1.1in);
-      object-fit: cover;
-      opacity: 0.55;
-      pointer-events: none;
-    }
-
-    .edge-vine-v {
-      position: absolute;
-      top: 0.55in;
-      bottom: 0.55in;
-      width: 0.18in;
-      height: calc(100% - 1.1in);
-      object-fit: cover;
-      opacity: 0.82;
-      pointer-events: none;
-      z-index: 16;
-    }
-    .edge-vine-v.left { left: 0.02in; }
-    .edge-vine-v.right { right: 0.02in; transform: scaleX(-1); }
-
-    .edge-vine-h {
-      position: absolute;
-      left: 0.85in;
-      right: 0.85in;
-      height: 0.16in;
-      width: calc(100% - 1.7in);
-      object-fit: cover;
-      opacity: 0.82;
-      pointer-events: none;
-      z-index: 16;
-    }
-    .edge-vine-h.top { top: 0.02in; }
-    .edge-vine-h.bottom { bottom: 0.02in; transform: scaleY(-1); }
-
-    .spine-vine,
-    .edge-vine-v {
-      mix-blend-mode: multiply;
-      opacity: 0.68;
-      filter: saturate(0.88) contrast(1.04);
-      -webkit-mask-image: linear-gradient(
-        180deg,
-        transparent 0%,
-        #000 10%,
-        #000 90%,
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        180deg,
-        transparent 0%,
-        #000 10%,
-        #000 90%,
-        transparent 100%
-      );
-    }
-
-    .edge-vine-h {
-      mix-blend-mode: multiply;
-      opacity: 0.66;
-      filter: saturate(0.88) contrast(1.04);
-      -webkit-mask-image: linear-gradient(
-        90deg,
-        transparent 0%,
-        #000 10%,
-        #000 90%,
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        90deg,
-        transparent 0%,
-        #000 10%,
-        #000 90%,
-        transparent 100%
-      );
-    }
-
-    /* Keep the spine vine slightly narrower and softer inside the gutter */
-    .spine-vine {
-      width: 0.11in;
-      opacity: 0.55;
-    }
-
     .page {
       position: relative;
-      height: 10.6in;
-      padding: 0.2in 0.22in;
+      height: 11in;
+      padding: 0.22in 0.24in;
       display: grid;
       gap: 0.09in;
       overflow: hidden;
@@ -219,7 +131,7 @@
       opacity: 0.2;
     }
 
-    /* Botanical edge flourishes */
+    /* Botanical corner flourishes */
     .corner {
       position: absolute;
       width: 1.15in;
@@ -234,14 +146,15 @@
     .corner.br { bottom: 0; right: 0; transform: scale(-1, -1); }
 
     /* LEFT PAGE GRID: Header+Core | 3-Col Mid | Four Actions | Monster Example */
-    .page-left {
-      grid-template-rows: 2.32in 3.22in 2.94in 1.44in;
-    }
+/* LEFT PAGE: fills full 11in height (minus 0.44in vertical padding & 0.27in gaps) */
+.page-left {
+  grid-template-rows: 2.32in 3.22in 1fr 1.50in;
+}
 
-    /* RIGHT PAGE GRID: Header | Aspects | Fate Points | Compels+Adv | Harm 4-card | Teamwork+Reminders */
-    .page-right {
-      grid-template-rows: 1.38in 2.28in 1.98in 1.29in 1.96in 1.06in;
-    }
+/* RIGHT PAGE: fills full 11in height (minus 0.44in vertical padding & 0.45in gaps) */
+.page-right {
+  grid-template-rows: 1.38in 2.38in 2.08in 1.34in 2.02in 1.12in;
+}
 
     /* Flush Crimson Ribbon Headers */
     .card {
@@ -283,7 +196,7 @@
       flex-shrink: 0;
       filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
       position: relative;
-      margin: -5px 0px;
+      margin: -5px 0;
     }
 
     .card-body {
@@ -444,8 +357,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform: scale(1.18);
-      transform-origin: center;
     }
 
     .formula-strip {
@@ -511,14 +422,14 @@
     .lad-ng { background: #e3e7ec; }
 
     .skills-strip {
-      font-size: 7pt;
-      line-height: 1.22;
+      font-size: 6.75pt;
+      line-height: 1.18;
       color: var(--muted);
       border-top: 1px solid rgba(181, 132, 46, 0.45);
       padding-top: 3px;
     }
 
-    /* LEFT BOTTOM-UPPER: Four Actions */
+    /* LEFT BOTTOM-UPPER: Four Actions (intentional medallion pop-out preserved) */
     .actions-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -608,7 +519,7 @@
       font-weight: 700;
     }
 
-    /* LEFT BOTTOM: Monster Example (preserving user's backdrop & overflow edits) */
+    /* LEFT BOTTOM: Monster Example */
     .example-box {
       display: grid;
       grid-template-columns: 1.48in 1fr;
@@ -631,7 +542,7 @@
       position: relative;
       left: -12%;
       top: -5%;
-      margin: -0.1in 0in;
+      margin: -0.1in 0;
       z-index: 3;
       overflow: visible;
     }
@@ -757,7 +668,7 @@
       flex-shrink: 0;
       position: relative;
       overflow: visible;
-      margin: -1px 0px;
+      margin: -1px 0;
     }
 
     .subcard {
@@ -875,8 +786,19 @@
     }
 
     @media print {
-      body { padding: 0; background: none; }
-      .spread { box-shadow: none; border: none; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: none;
+      }
+      .spread {
+        width: 17in;
+        height: 11in;
+        box-shadow: none;
+        border: none;
+        page-break-after: avoid;
+        break-after: avoid;
+      }
     }
   </style>
 </head>
@@ -887,9 +809,6 @@
       <div class="header-backdrop" aria-hidden="true">
         <img src="assets/backdrop.png" style="-webkit-transform: scaleX(-1); transform: scaleX(-1);" alt="" />
       </div>
-      <img class="edge-vine-v left" src="assets/vine-vertical.png" alt="" />
-      <img class="edge-vine-h top" src="assets/vine-horizontal.png" alt="" />
-      <img class="edge-vine-h bottom" src="assets/vine-horizontal.png" alt="" />
       <img class="corner tl" src="assets/corner-floral.png" alt="" />
       <img class="corner bl" src="assets/corner-floral.png" alt="" />
       <img class="corner tr" src="assets/corner-floral.png" alt="" />
@@ -1003,7 +922,7 @@
               <tr class="lad-ng"><td>−2</td><td>Terrible</td></tr>
             </table>
             <div class="skills-strip">
-              <strong>19 Skills:</strong> Academics, Athletics, Contacts, Crafts, Deceive, Empathy, Fight, Finesse*, Investigate, Notice, Physique, Provoke, Ranged*, Rapport, Resources, Seamanship+, Stealth, Travel*, Will. <em>(*Renamed; +Added)</em>
+              <strong>19 Skills:</strong> Academics, Athletics, Contacts, Crafts, Deceive, Empathy, Fight, Finesse*, Investigate, Notice, Physique, Provoke, Ranged*, Rapport, Resources, Seamanship+, Stealth, Travel*, Will. <em>(*Burglary→Finesse, Drive→Travel, Shoot→Ranged; +Seamanship; Lore removed)</em>
             </div>
           </div>
         </div>
@@ -1078,18 +997,13 @@
     </section>
 
     <!-- CENTER SPINE -->
-    <div class="spine" aria-hidden="true">
-      <img class="spine-vine" src="assets/vine-vertical.png" alt="" />
-    </div>
+    <div class="spine" aria-hidden="true"></div>
 
     <!-- ==================== RIGHT PAGE (8.5×11 in) ==================== -->
     <section class="page page-right" aria-label="Concordia Reference Right Page">
       <div class="header-backdrop" aria-hidden="true">
         <img src="assets/backdrop.png" alt="" />
       </div>
-      <img class="edge-vine-v right" src="assets/vine-vertical.png" alt="" />
-      <img class="edge-vine-h top" src="assets/vine-horizontal.png" alt="" />
-      <img class="edge-vine-h bottom" src="assets/vine-horizontal.png" alt="" />
       <img class="corner tr" src="assets/corner-floral.png" alt="" />
       <img class="corner tl" src="assets/corner-floral.png" alt="" />
       <img class="corner br" src="assets/corner-floral.png" alt="" />
@@ -1175,41 +1089,36 @@
 
             <div class="subcard" style="justify-content:center; align-items:center;">
               <div class="subhead" style="width:100%; text-align:center;">The Fate Point Cycle</div>
-                <svg width="256" height="106" viewBox="0 0 280 116" aria-label="Fate Point Cycle">
-                  <defs>
-                    <linearGradient id="sageBox" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#e7f0e4" />
-                      <stop offset="100%" stop-color="#d4e4d0" />
-                    </linearGradient>
-                  </defs>
+              <svg width="256" height="106" viewBox="0 0 280 116" aria-label="Fate Point Cycle">
+                <defs>
+                  <linearGradient id="sageBox" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e7f0e4" />
+                    <stop offset="100%" stop-color="#d4e4d0" />
+                  </linearGradient>
+                </defs>
 
-                  <!-- Left box -->
-                  <rect x="6" y="18" width="84" height="52" rx="8" fill="url(#sageBox)" stroke="#b8cbb4" stroke-width="1.2" />
-                  <text x="48" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" fill="#241714">Your aspects</text>
-                  <text x="48" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" fill="#241714">create</text>
-                  <text x="48" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" fill="#241714">complications.</text>
+                <rect x="6" y="18" width="84" height="52" rx="8" fill="url(#sageBox)" stroke="#b8cbb4" stroke-width="1.2" />
+                <text x="48" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" fill="#241714">Your aspects</text>
+                <text x="48" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" fill="#241714">create</text>
+                <text x="48" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" fill="#241714">complications.</text>
 
-                  <!-- Right box -->
-                  <rect x="190" y="18" width="84" height="52" rx="8" fill="url(#sageBox)" stroke="#b8cbb4" stroke-width="1.2" />
-                  <text x="232" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" fill="#241714">Your aspects</text>
-                  <text x="232" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" fill="#241714">help you</text>
-                  <text x="232" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" fill="#241714">shine.</text>
+                <rect x="190" y="18" width="84" height="52" rx="8" fill="url(#sageBox)" stroke="#b8cbb4" stroke-width="1.2" />
+                <text x="232" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" fill="#241714">Your aspects</text>
+                <text x="232" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" fill="#241714">help you</text>
+                <text x="232" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" fill="#241714">shine.</text>
 
-                  <!-- Top clockwise crimson arrow -->
-                  <path d="M 98,25 Q 140,1 176,21" fill="none" stroke="#b91c22" stroke-width="5.2" stroke-linecap="round" />
-                  <polygon points="185,27 166,26 177,11" fill="#b91c22" />
+                <path d="M 98,25 Q 140,1 176,21" fill="none" stroke="#b91c22" stroke-width="5.2" stroke-linecap="round" />
+                <polygon points="185,27 166,26 177,11" fill="#b91c22" />
 
-                  <!-- Bottom clockwise crimson arrow -->
-                  <path d="M 182,65 Q 140,89 104,69" fill="none" stroke="#b91c22" stroke-width="5.2" stroke-linecap="round" />
-                  <polygon points="95,63 114,64 103,79" fill="#b91c22" />
+                <path d="M 182,65 Q 140,89 104,69" fill="none" stroke="#b91c22" stroke-width="5.2" stroke-linecap="round" />
+                <polygon points="95,63 114,64 103,79" fill="#b91c22" />
 
-                  <!-- Bottom labels -->
-                  <text x="48" y="88" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" fill="#c41e24">GAIN</text>
-                  <text x="48" y="102" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" fill="#c41e24">FATE POINTS</text>
+                <text x="48" y="88" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" fill="#c41e24">GAIN</text>
+                <text x="48" y="102" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" fill="#c41e24">FATE POINTS</text>
 
-                  <text x="232" y="88" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" fill="#c41e24">SPEND</text>
-                  <text x="232" y="102" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" fill="#c41e24">FATE POINTS</text>
-                </svg>
+                <text x="232" y="88" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" fill="#c41e24">SPEND</text>
+                <text x="232" y="102" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" fill="#c41e24">FATE POINTS</text>
+              </svg>
             </div>
           </div>
         </div>
@@ -1260,7 +1169,7 @@
             <div style="font-size:7pt; color:var(--muted);">Short-term pressure:</div>
             <div>
               <strong>Phys:</strong> <span class="stress-box"></span><span class="stress-box"></span><span class="stress-box"></span><br/>
-              <strong>Ment:</strong> <span class="stress-box"></span><span class="stress-box"></span><span class="stress-box"></span></span>
+              <strong>Ment:</strong> <span class="stress-box"></span><span class="stress-box"></span><span class="stress-box"></span>
             </div>
             <div style="font-size:7pt; color:var(--crimson-deep); font-weight:700;">
               Baseline: 3 boxes (4/6 with Physique/Will)
@@ -1278,15 +1187,15 @@
             <span>Consequences</span>
             <img class="head-badge" src="assets/icon-harm-consequence.png" alt="Consequences badge" />
           </div>
-          <div class="card-body" style="font-size:7.1pt; line-height:1.24;">
+          <div class="card-body" style="font-size:7.05pt; line-height:1.22;">
             <div style="font-size:7pt; color:var(--muted);">More lasting harm (and aspects):</div>
             <ul class="mini-list">
               <li><strong>Mild (2 shifts):</strong> 1 scene (<em>Magic:</em> Instant)</li>
               <li><strong>Moderate (4 shifts):</strong> 1 session (<em>Magic:</em> 1 scene)</li>
               <li><strong>Severe (6 shifts):</strong> Breakthrough (<em>Magic:</em> 1 session)</li>
             </ul>
-            <p style="margin:2px 0 0; font-size:7pt; color:var(--muted);">
-              Attacker gets 1 free invoke. Consequences remain until treated and recovered.
+            <p style="margin:2px 0 0; font-size:6.95pt; color:var(--muted);">
+              Attacker gets 1 free invoke. Remain until treated and recovered.
             </p>
           </div>
         </div>
