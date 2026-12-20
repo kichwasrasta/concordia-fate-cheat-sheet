@@ -170,26 +170,26 @@
       background: linear-gradient(90deg, var(--crimson-deep), var(--crimson), #9d282f);
       color: #fff6e5;
       font-family: "Georgia", serif;
-      font-size: 9.2pt;
+      font-size: 10.6pt;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.055em;
       text-transform: uppercase;
-      padding: 3.5px 9px;
+      padding: 4px 10px;
       border-bottom: 1.5px solid var(--gold-bright);
       flex-shrink: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     }
 
     .card-body {
-      padding: 0.07in 0.1in;
+      padding: 0.08in 0.11in;
       flex: 1;
       min-height: 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 4px;
+      justify-content: flex-start; /* kills vertical dead air */
+      gap: 6px;
+      font-size: 8pt;
+      line-height: 1.3;
     }
 
     /* LEFT TOP: Title + Core Idea + Unboxed Portrait */
@@ -567,33 +567,36 @@
       height: 100%;
     }
 
-    .subcard {
-      background: rgba(255, 253, 248, 0.85);
-      border: 1px solid rgba(181, 132, 46, 0.6);
-      border-radius: 4px;
-      padding: 0.07in 0.09in;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      min-height: 0;
-    }
-
     .subhead {
       font-family: "Georgia", serif;
-      font-size: 8.1pt;
+      font-size: 8.8pt;
       font-weight: 700;
       color: var(--crimson);
       text-transform: uppercase;
-      border-bottom: 1px solid rgba(139, 30, 36, 0.28);
+      border-bottom: 1.5px solid rgba(139, 30, 36, 0.32);
       padding-bottom: 2px;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .mini-list {
       margin: 0;
-      padding-left: 14px;
-      font-size: 7.45pt;
-      line-height: 1.28;
+      padding-left: 15px;
+      font-size: 7.9pt;
+      line-height: 1.32;
+    }
+
+    /* Slightly warmer, richer parchment contrast on inner subcards */
+    .subcard {
+      background: rgba(255, 252, 244, 0.92);
+      border: 1.2px solid rgba(181, 132, 46, 0.72);
+      border-radius: 4px;
+      padding: 0.08in 0.1in;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 4px;
+      min-height: 0;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
     }
 
     .fp-cols {
