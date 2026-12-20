@@ -14,7 +14,7 @@
       --gold-bright: #e8c574;
       --ink: #241714;
       --muted: #5a443b;
-      --panel-bg: rgba(255, 250, 241, 0.94);
+      --panel-bg: rgba(255, 250, 241, 0.93);
       --rule: 1.5px solid rgba(139, 30, 36, 0.65);
       --gold-rule: 1.25px solid rgba(181, 132, 46, 0.8);
 
@@ -40,21 +40,22 @@
       padding: 16px;
       background: #1a1210;
       color: var(--ink);
-      font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+      font-family: "Georgia", "Palatino Linotype", "Segoe UI", serif;
       display: flex;
       justify-content: center;
     }
 
-    /* 17×11 in minus 0.2in margins all around = 16.6×10.6 in */
+    /* 17×11 in spread with full-bleed parchment background */
     .spread {
       position: relative;
       width: 16.6in;
       height: 10.6in;
       display: grid;
       grid-template-columns: 8.24in 0.12in 8.24in;
-      background:
-        radial-gradient(circle at 24% 12%, rgba(232, 197, 116, 0.24), transparent 46%),
-        radial-gradient(circle at 76% 12%, rgba(232, 197, 116, 0.22), transparent 44%),
+      background: 
+        url("assets/parchment-bg.jpg") center center / cover no-repeat,
+        radial-gradient(circle at 24% 12%, rgba(232, 197, 116, 0.2), transparent 46%),
+        radial-gradient(circle at 76% 12%, rgba(232, 197, 116, 0.2), transparent 44%),
         linear-gradient(180deg, var(--parchment), var(--parchment-2));
       border: 3px solid var(--gold);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
@@ -64,10 +65,10 @@
     .spine {
       background: linear-gradient(
         90deg,
-        rgba(36, 23, 20, 0.06) 0%,
-        rgba(36, 23, 20, 0.34) 48%,
-        rgba(255, 250, 240, 0.42) 55%,
-        rgba(36, 23, 20, 0.08) 100%
+        rgba(36, 23, 20, 0.08) 0%,
+        rgba(36, 23, 20, 0.36) 48%,
+        rgba(255, 250, 240, 0.45) 55%,
+        rgba(36, 23, 20, 0.1) 100
       );
       z-index: 25;
     }
@@ -94,7 +95,7 @@
       z-index: 12;
     }
 
-    /* Full-bleed sky backdrop at top of each page */
+    /* Full-bleed sky backdrop */
     .header-backdrop {
       position: absolute;
       top: 0;
@@ -111,8 +112,8 @@
       height: 100%;
       object-fit: cover;
       object-position: center 22%;
-      opacity: 0.46;
-      filter: saturate(1.08);
+      opacity: 0.44;
+      filter: saturate(1.05);
     }
 
     .header-backdrop::after {
@@ -121,13 +122,13 @@
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(247, 239, 224, 0.1) 0%,
-        rgba(247, 239, 224, 0.58) 65%,
-        var(--parchment) 100%
+        rgba(247, 239, 224, 0.05) 0%,
+        rgba(247, 239, 224, 0.5) 65%,
+        rgba(247, 239, 224, 0.95) 100%
       );
     }
 
-    /* Mirrored floral corner flourishes */
+    /* Botanical edge flourishes */
     .corner {
       position: absolute;
       width: 1.15in;
@@ -263,10 +264,10 @@
       filter: drop-shadow(0 4px 10px rgba(36, 23, 20, 0.35));
     }
 
-    /* LEFT MIDDLE: 3 COLUMNS (Play Loop | Dice+Outcome | Vertical Ladder) */
+    /* LEFT MIDDLE: 3 COLUMNS */
     .left-mid {
       display: grid;
-      grid-template-columns: 2.68in 2.75in 1fr;
+      grid-template-columns: 2.52in 2.88in 1fr;
       gap: 0.09in;
       min-height: 0;
       z-index: 4;
@@ -292,22 +293,22 @@
 
     .loop-list li {
       display: grid;
-      grid-template-columns: 22px 1fr;
-      gap: 6px;
+      grid-template-columns: 20px 1fr;
+      gap: 5px;
       align-items: center;
-      font-size: 7.4pt;
+      font-size: 7.3pt;
       line-height: 1.22;
     }
 
     .loop-badge {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: linear-gradient(145deg, #a6252c, var(--crimson-deep));
       color: #fff6e5;
       font-family: "Georgia", serif;
       font-weight: 700;
-      font-size: 9pt;
+      font-size: 8.5pt;
       display: grid;
       place-items: center;
       border: 1.2px solid var(--gold-bright);
@@ -316,7 +317,7 @@
     .dice-row {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -345,7 +346,7 @@
       background: rgba(181, 132, 46, 0.22);
       border: 1px solid var(--gold);
       color: var(--crimson-deep);
-      font-size: 7.1pt;
+      font-size: 7pt;
       font-weight: 700;
       text-align: center;
       padding: 2.5px 4px;
@@ -424,7 +425,7 @@
       border-radius: 5px;
       background: #fffdf8;
       display: grid;
-      grid-template-rows: 58px 34px 1fr;
+      grid-template-rows: 52px 34px 1fr;
       overflow: hidden;
     }
 
@@ -444,16 +445,12 @@
       content: '';
       background-image: url("assets/backdrop.jpg");
       background-size: cover;
-      opacity: 0.5;
+      opacity: 0.3;
       z-index: 2;
     }
 
-    .action-medallion > * {
-        position: relative;
-    }
-
     .action-medallion img {
-      max-height: 54px;
+      max-height: 48px;
       width: auto;
       object-fit: contain;
       z-index: 3;
@@ -578,7 +575,7 @@
 
     .aspects-cols {
       display: grid;
-      grid-template-columns: 1.08fr 1.02fr 1.05fr;
+      grid-template-columns: 1.12fr 1.08fr 1fr;
       gap: 0.1in;
       height: 100%;
     }
@@ -601,6 +598,30 @@
       line-height: 1.26;
     }
 
+    .mini-list-icons {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 7.45pt;
+      line-height: 1.28;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mini-list-icons li {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mini-list-icons img {
+      width: 15px;
+      height: 15px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
     .subcard {
       background: rgba(255, 252, 244, 0.92);
       border: 1.2px solid rgba(181, 132, 46, 0.72);
@@ -612,6 +633,14 @@
       gap: 3px;
       min-height: 0;
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+    }
+
+    .boost-callout {
+      margin-top: 3px;
+      padding: 4px;
+      background: rgba(181, 132, 46, 0.12);
+      border-left: 2px solid var(--crimson);
+      border-radius: 2px;
     }
 
     .fp-cols {
@@ -633,7 +662,7 @@
     /* 4 Separate Harm Sub-Cards */
     .harm-4 {
       display: grid;
-      grid-template-columns: 1.05fr 1.32fr 0.9fr 0.95fr;
+      grid-template-columns: 1.1fr 1.35fr 0.92fr 0.92fr;
       gap: 0.08in;
       min-height: 0;
       z-index: 4;
@@ -670,6 +699,24 @@
       width: 0.68in;
       height: 0.68in;
       object-fit: contain;
+    }
+
+    .spot-vignette {
+      position: absolute;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0.92;
+    }
+
+    .books-quill-spot {
+      position: absolute;
+      left: -0.06in;
+      bottom: -0.25in;
+      width: 0.92in;
+      height: auto;
+      pointer-events: none;
+      z-index: 6;
+      filter: drop-shadow(0 3px 6px rgba(36, 23, 20, 0.28));
     }
 
     @media print {
@@ -733,12 +780,12 @@
           <div class="card-head">The Play Loop</div>
           <div class="card-body">
             <ol class="loop-list">
-              <li><span class="loop-badge">1</span><span><strong>Describe your action.</strong> Say what you are trying to accomplish and how.</span></li>
-              <li><span class="loop-badge">2</span><span><strong>Decide if a roll is needed.</strong> If nothing meaningful is stopping you, it happens.</span></li>
-              <li><span class="loop-badge">3</span><span><strong>Choose action &amp; skill.</strong> Match your goal (+ Field modifier if magical).</span></li>
-              <li><span class="loop-badge">4</span><span><strong>Roll.</strong> Roll 4 Fate dice, add your skill, and any modifiers or stunts.</span></li>
+              <li><span class="loop-badge">1</span><span><strong>Describe action.</strong> Say what you are trying to accomplish and how.</span></li>
+              <li><span class="loop-badge">2</span><span><strong>Roll needed?</strong> If nothing meaningful stops you, it happens.</span></li>
+              <li><span class="loop-badge">3</span><span><strong>Choose action &amp; skill.</strong> Match your goal (+ Field if magical).</span></li>
+              <li><span class="loop-badge">4</span><span><strong>Roll.</strong> 4 Fate dice + skill + modifiers or stunts.</span></li>
               <li><span class="loop-badge">5</span><span><strong>Compare to opposition.</strong> Shifts determine your outcome.</span></li>
-              <li><span class="loop-badge">6</span><span><strong>Return to the fiction.</strong> Describe what the result means in the story.</span></li>
+              <li><span class="loop-badge">6</span><span><strong>Return to fiction.</strong> Describe what the result means in the story.</span></li>
             </ol>
           </div>
         </div>
@@ -759,7 +806,7 @@
               </div>
               <div class="formula-strip">Effort = 4dF + Skill + Modifiers / Stunts</div>
               <div style="font-size:6.25pt; text-align:center; color:var(--crimson-deep); line-height:1.16;">
-                <strong>Magic:</strong> Skill + Field (<em>Exp −1 / Trn 0 / Foc +1 / Spc +2</em>)
+                <strong>Magic Action:</strong> Skill + Field (<em>Exp −1 / Trn 0 / Foc +1 / Spc +2</em>)
               </div>
             </div>
           </div>
@@ -892,8 +939,9 @@
       </div>
 
       <!-- Row 2: Aspects -->
-      <div class="card">
+      <div class="card" style="overflow: visible;">
         <div class="card-head">Aspects &amp; Magical Fields</div>
+        <img class="books-quill-spot" src="assets/books-quill.png" alt="Stacked books and quill" />
         <div class="card-body">
           <p style="margin:0; font-size:7.4pt; line-height:1.24;">
             <strong>Aspects are always true.</strong> They describe something important about a character, place, object, relationship, or situation—and grant or remove fictional permission even when no Fate Point is spent.
@@ -912,11 +960,11 @@
 
             <div class="subcard">
               <div class="subhead">Invoke an Aspect</div>
-              <div style="font-size:6.9pt; color:var(--muted);">Spend 1 Fate Point or a Free Invoke:</div>
-              <ul class="mini-list">
-                <li><strong>+2</strong> to a roll</li>
-                <li><strong>Reroll</strong> all four Fate dice</li>
-                <li><strong>+2</strong> to another’s difficulty (if justified)</li>
+              <div style="font-size:6.9pt; color:var(--muted); margin-bottom: 2px;">Spend 1 Fate Point or a Free Invoke:</div>
+              <ul class="mini-list-icons">
+                <li><img src="assets/icon-aspect-plus.png" alt="+" /> <strong>+2</strong> to a roll</li>
+                <li><img src="assets/icon-aspect-reroll.png" alt="Reroll" /> <strong>Reroll</strong> all four Fate dice</li>
+                <li><img src="assets/icon-aspect-difficulty.png" alt="Difficulty" /> <strong>+2</strong> to another's difficulty</li>
               </ul>
               <p style="margin:2px 0 0; font-size:6.75pt; line-height:1.18; color:var(--muted);">
                 Invoke multiple different aspects on one roll; spend multiple <em>free</em> invokes on the same aspect.
@@ -928,9 +976,9 @@
               <p style="margin:0; font-size:7.1pt; line-height:1.22;">
                 <strong>Free Invokes</strong> cost no Fate Point. Earned via Create an Advantage; passable to allies.
               </p>
-              <p style="margin:2px 0 0; font-size:7.1pt; line-height:1.22;">
-                <strong>Boosts</strong> are temporary 1-use free invokes (no FP). Once used—or irrelevant—they vanish; pass to allies when it fits.
-              </p>
+              <div class="boost-callout">
+                <strong style="font-size: 7.1pt; color: var(--crimson-deep);">Boosts:</strong> Temporary 1-use free invokes. Once used—or irrelevant—they vanish; pass to allies when fitting.
+              </div>
             </div>
           </div>
         </div>
@@ -1082,7 +1130,7 @@
       </div>
 
       <!-- Row 6: Teamwork + Quick Reminders -->
-      <div class="bottom-right-row">
+      <div class="bottom-right-row" style="position: relative;">
         <div class="card">
           <div class="card-head">Teamwork</div>
           <div class="card-body" style="padding:0.04in 0.08in;">
