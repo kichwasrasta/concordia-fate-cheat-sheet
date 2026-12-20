@@ -63,6 +63,7 @@
     }
 
     .spine {
+      position: relative;
       background: linear-gradient(
         90deg,
         rgba(36, 23, 20, 0.08) 0%,
@@ -71,6 +72,95 @@
         rgba(36, 23, 20, 0.1) 100%
       );
       z-index: 25;
+      overflow: hidden;
+    }
+
+    .spine-vine {
+      position: absolute;
+      top: 0.55in;
+      bottom: 0.55in;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0.16in;
+      height: calc(100% - 1.1in);
+      object-fit: cover;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .edge-vine-v {
+      position: absolute;
+      top: 0.55in;
+      bottom: 0.55in;
+      width: 0.18in;
+      height: calc(100% - 1.1in);
+      object-fit: cover;
+      opacity: 0.82;
+      pointer-events: none;
+      z-index: 16;
+    }
+    .edge-vine-v.left { left: 0.02in; }
+    .edge-vine-v.right { right: 0.02in; transform: scaleX(-1); }
+
+    .edge-vine-h {
+      position: absolute;
+      left: 0.85in;
+      right: 0.85in;
+      height: 0.16in;
+      width: calc(100% - 1.7in);
+      object-fit: cover;
+      opacity: 0.82;
+      pointer-events: none;
+      z-index: 16;
+    }
+    .edge-vine-h.top { top: 0.02in; }
+    .edge-vine-h.bottom { bottom: 0.02in; transform: scaleY(-1); }
+
+    .spine-vine,
+    .edge-vine-v {
+      mix-blend-mode: multiply;
+      opacity: 0.68;
+      filter: saturate(0.88) contrast(1.04);
+      -webkit-mask-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        #000 10%,
+        #000 90%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        #000 10%,
+        #000 90%,
+        transparent 100%
+      );
+    }
+
+    .edge-vine-h {
+      mix-blend-mode: multiply;
+      opacity: 0.66;
+      filter: saturate(0.88) contrast(1.04);
+      -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        #000 10%,
+        #000 90%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        #000 10%,
+        #000 90%,
+        transparent 100%
+      );
+    }
+
+    /* Keep the spine vine slightly narrower and softer inside the gutter */
+    .spine-vine {
+      width: 0.11in;
+      opacity: 0.55;
     }
 
     .page {
@@ -258,6 +348,7 @@
       font-weight: 700;
       color: var(--crimson-deep);
       letter-spacing: 0.02em;
+      width: max-content;
     }
 
     .hero-portrait-left {
@@ -441,7 +532,7 @@
       background: #fffdf8;
       display: grid;
       grid-template-rows: 52px 34px 1fr;
-      overflow: visible; /* allow top overlap */
+      overflow: visible;
     }
 
     .action-medallion {
@@ -453,7 +544,7 @@
       position: relative;
       z-index: 1;
       overflow: visible;
-      border-radius: 5px 5px 0 0; /* keeps the tint corners matching .action-col */
+      border-radius: 5px 5px 0 0;
     }
 
     .action-medallion::before {
@@ -472,7 +563,7 @@
       max-height: 68px;
       width: auto;
       object-fit: contain;
-      margin-top: -4px; /* pops above the medallion top edge */
+      margin-top: -4px;
       z-index: 3;
     }
 
@@ -517,7 +608,7 @@
       font-weight: 700;
     }
 
-    /* LEFT BOTTOM: Monster Example */
+    /* LEFT BOTTOM: Monster Example (preserving user's backdrop & overflow edits) */
     .example-box {
       display: grid;
       grid-template-columns: 1.48in 1fr;
@@ -723,6 +814,7 @@
       display: inline-block;
       background: #fff;
       margin-right: 3px;
+      margin-bottom: 3px;
       vertical-align: middle;
     }
 
@@ -795,6 +887,9 @@
       <div class="header-backdrop" aria-hidden="true">
         <img src="assets/backdrop.png" style="-webkit-transform: scaleX(-1); transform: scaleX(-1);" alt="" />
       </div>
+      <img class="edge-vine-v left" src="assets/vine-vertical.png" alt="" />
+      <img class="edge-vine-h top" src="assets/vine-horizontal.png" alt="" />
+      <img class="edge-vine-h bottom" src="assets/vine-horizontal.png" alt="" />
       <img class="corner tl" src="assets/corner-floral.png" alt="" />
       <img class="corner bl" src="assets/corner-floral.png" alt="" />
       <img class="corner tr" src="assets/corner-floral.png" alt="" />
@@ -805,7 +900,7 @@
         <div class="left-hero-text">
           <div>
             <div class="brand-title">
-              <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true">
+              <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true">
                 <polygon points="32,2 38,26 62,32 38,38 32,62 26,38 2,32 26,26" fill="#8b1e24" stroke="#b5842e" stroke-width="2.5"/>
                 <polygon points="32,12 36,28 52,32 36,36 32,52 28,36 12,32 28,28" fill="#e8c574"/>
                 <circle cx="32" cy="32" r="4" fill="#5a1116"/>
@@ -983,13 +1078,18 @@
     </section>
 
     <!-- CENTER SPINE -->
-    <div class="spine" aria-hidden="true"></div>
+    <div class="spine" aria-hidden="true">
+      <img class="spine-vine" src="assets/vine-vertical.png" alt="" />
+    </div>
 
     <!-- ==================== RIGHT PAGE (8.5×11 in) ==================== -->
     <section class="page page-right" aria-label="Concordia Reference Right Page">
       <div class="header-backdrop" aria-hidden="true">
         <img src="assets/backdrop.png" alt="" />
       </div>
+      <img class="edge-vine-v right" src="assets/vine-vertical.png" alt="" />
+      <img class="edge-vine-h top" src="assets/vine-horizontal.png" alt="" />
+      <img class="edge-vine-h bottom" src="assets/vine-horizontal.png" alt="" />
       <img class="corner tr" src="assets/corner-floral.png" alt="" />
       <img class="corner tl" src="assets/corner-floral.png" alt="" />
       <img class="corner br" src="assets/corner-floral.png" alt="" />
@@ -1075,24 +1175,41 @@
 
             <div class="subcard" style="justify-content:center; align-items:center;">
               <div class="subhead" style="width:100%; text-align:center;">The Fate Point Cycle</div>
-              <svg width="248" height="92" viewBox="0 0 260 94" aria-label="Fate Point Cycle">
-                <rect x="4" y="6" width="98" height="36" rx="5" fill="#fff6e5" stroke="#8b1e24" stroke-width="1.6"/>
-                <text x="53" y="21" text-anchor="middle" font-size="8.6" font-weight="700" fill="#5a1116">Aspects Create</text>
-                <text x="53" y="33" text-anchor="middle" font-size="8.6" font-weight="700" fill="#5a1116">Complications</text>
+                <svg width="256" height="106" viewBox="0 0 280 116" aria-label="Fate Point Cycle">
+                  <defs>
+                    <linearGradient id="sageBox" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#e7f0e4" />
+                      <stop offset="100%" stop-color="#d4e4d0" />
+                    </linearGradient>
+                  </defs>
 
-                <rect x="158" y="6" width="98" height="36" rx="5" fill="#fff6e5" stroke="#b5842e" stroke-width="1.6"/>
-                <text x="207" y="21" text-anchor="middle" font-size="8.6" font-weight="700" fill="#8b1e24">Aspects Help</text>
-                <text x="207" y="33" text-anchor="middle" font-size="8.6" font-weight="700" fill="#8b1e24">You Shine</text>
+                  <!-- Left box -->
+                  <rect x="6" y="18" width="84" height="52" rx="8" fill="url(#sageBox)" stroke="#b8cbb4" stroke-width="1.2" />
+                  <text x="48" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" fill="#241714">Your aspects</text>
+                  <text x="48" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" fill="#241714">create</text>
+                  <text x="48" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" fill="#241714">complications.</text>
 
-                <path d="M105,24 L152,24" stroke="#8b1e24" stroke-width="2.2" marker-end="url(#fpArrow)"/>
-                <path d="M207,46 C207,84 53,84 53,48" fill="none" stroke="#b5842e" stroke-width="2.2"/>
-                <text x="130" y="68" text-anchor="middle" font-size="8.5" font-weight="700" fill="#5a1116">GAIN FP • SPEND FP</text>
-                <defs>
-                  <marker id="fpArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                    <path d="M0,1 L10,5 L0,9 z" fill="#8b1e24"/>
-                  </marker>
-                </defs>
-              </svg>
+                  <!-- Right box -->
+                  <rect x="190" y="18" width="84" height="52" rx="8" fill="url(#sageBox)" stroke="#b8cbb4" stroke-width="1.2" />
+                  <text x="232" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" fill="#241714">Your aspects</text>
+                  <text x="232" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" fill="#241714">help you</text>
+                  <text x="232" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="10.2" fill="#241714">shine.</text>
+
+                  <!-- Top clockwise crimson arrow -->
+                  <path d="M 98,25 Q 140,1 176,21" fill="none" stroke="#b91c22" stroke-width="5.2" stroke-linecap="round" />
+                  <polygon points="185,27 166,26 177,11" fill="#b91c22" />
+
+                  <!-- Bottom clockwise crimson arrow -->
+                  <path d="M 182,65 Q 140,89 104,69" fill="none" stroke="#b91c22" stroke-width="5.2" stroke-linecap="round" />
+                  <polygon points="95,63 114,64 103,79" fill="#b91c22" />
+
+                  <!-- Bottom labels -->
+                  <text x="48" y="88" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" fill="#c41e24">GAIN</text>
+                  <text x="48" y="102" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" fill="#c41e24">FATE POINTS</text>
+
+                  <text x="232" y="88" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" fill="#c41e24">SPEND</text>
+                  <text x="232" y="102" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" fill="#c41e24">FATE POINTS</text>
+                </svg>
             </div>
           </div>
         </div>
@@ -1142,8 +1259,8 @@
           <div class="card-body" style="font-size:7.05pt; line-height:1.24;">
             <div style="font-size:7pt; color:var(--muted);">Short-term pressure:</div>
             <div>
-              <strong>Phys:</strong> <span class="stress-box"></span><span class="stress-box"></span><span class="stress-box"></span><span class="stress-box"></span><br/>
-              <strong>Ment:</strong> <span class="stress-box"></span><span class="stress-box"></span><span class="stress-box"></span><span class="stress-box"></span>
+              <strong>Phys:</strong> <span class="stress-box"></span><span class="stress-box"></span><span class="stress-box"></span><br/>
+              <strong>Ment:</strong> <span class="stress-box"></span><span class="stress-box"></span><span class="stress-box"></span></span>
             </div>
             <div style="font-size:7pt; color:var(--crimson-deep); font-weight:700;">
               Baseline: 3 boxes (4/6 with Physique/Will)
