@@ -434,12 +434,29 @@
       align-items: center;
       justify-content: center;
       padding: 2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .action-medallion::before {
+      position: absolute;
+      inset: 0;
+      content: '';
+      background-image: url("assets/backdrop.jpg");
+      background-size: cover;
+      opacity: 0.5;
+      z-index: 2;
+    }
+
+    .action-medallion > * {
+        position: relative;
     }
 
     .action-medallion img {
       max-height: 54px;
       width: auto;
       object-fit: contain;
+      z-index: 3;
     }
 
     .action-head {
@@ -670,6 +687,8 @@
       </div>
       <img class="corner tl" src="assets/corner-floral.png" alt="" />
       <img class="corner bl" src="assets/corner-floral.png" alt="" />
+      <img class="corner tr" src="assets/corner-floral.png" alt="" />
+      <img class="corner br" src="assets/corner-floral.png" alt="" />
 
       <!-- Row 1: Unboxed Hero Title + Core Idea + Overlapping Female Portrait -->
       <div class="left-hero">
@@ -862,7 +881,9 @@
         <img src="assets/backdrop.jpg" alt="" />
       </div>
       <img class="corner tr" src="assets/corner-floral.png" alt="" />
+      <img class="corner tl" src="assets/corner-floral.png" alt="" />
       <img class="corner br" src="assets/corner-floral.png" alt="" />
+      <img class="corner bl" src="assets/corner-floral.png" alt="" />
 
       <!-- Row 1: Unboxed Right Title + Large Overlapping Male Portrait -->
       <div class="right-hero">
