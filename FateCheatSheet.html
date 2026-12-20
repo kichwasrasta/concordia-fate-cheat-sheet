@@ -272,20 +272,63 @@
       border: 1px solid var(--gold-bright);
     }
 
+.panel {
+      background: var(--panel-bg);
+      border: var(--rule);
+      border-radius: 5px;
+      padding: 0.08in 0.11in;
+      display: flex;
+      flex-direction: column;
+      gap: 0.05in;
+      position: relative;
+      z-index: 2;
+      min-width: 0;
+      overflow: hidden; /* stops right-edge spillover tabs */
+    }
+
     .dice-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      flex-shrink: 0;
+      align-items: center;
     }
 
     .die {
-      height: 46px;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      max-height: 62px;
+      justify-self: center;
       border-radius: 7px;
       background: linear-gradient(145deg, #fffdf9, #ead8b7);
       border: 1.5px solid var(--gold);
       box-shadow: inset 0 1px 0 #fff, 0 2px 4px rgba(36, 23, 20, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      overflow: hidden;
+    }
+
+    .die img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Fix "Q" clipping in Quick Reminders */
+    .reminders-grid {
       display: grid;
-      place-items: center;
+      grid-template-columns: 1.55in minmax(0, 1fr);
+      gap: 0.12in;
+      align-items: center;
+    }
+
+    .reminders-grid .ribbon {
+      white-space: normal;
+      line-height: 1.15;
+      padding: 4px 8px;
     }
 
     .formula-strip {
@@ -584,10 +627,10 @@
           <div class="panel">
             <div class="ribbon">Fate Dice (4dF) &amp; Outcomes</div>
             <div class="dice-row">
-                <div class="die"><img src="assets/die-minus.png" alt="Minus die face" /></div>
-                <div class="die"><img src="assets/die-blank.png" alt="Blank die face" /></div>
-                <div class="die"><img src="assets/die-blank.png" alt="Blank die face" /></div>
-                <div class="die"><img src="assets/die-plus.png" alt="Plus die face" /></div>
+                <div class="die"><img src="assets/die-minus.png" alt="Minus die face (−1)" /></div>
+                <div class="die"><img src="assets/die-blank.png" alt="Zero die face (0)" /></div>
+                <div class="die"><img src="assets/die-blank.png" alt="Zero die face (0)" /></div>
+                <div class="die"><img src="assets/die-plus.png" alt="Plus die face (+1)" /></div>
             </div>
             <div class="formula-strip">Effort = 4dF + Skill + Modifiers (Fields / Stunts)</div>
             <table class="outcome-table">
