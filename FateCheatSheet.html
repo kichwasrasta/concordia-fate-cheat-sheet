@@ -101,7 +101,7 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 2.35in;
+      width: fit-content;
       overflow: hidden;
       z-index: 0;
       pointer-events: none;
@@ -112,7 +112,7 @@
       height: 100%;
       object-fit: cover;
       object-position: center 22%;
-      opacity: 0.44;
+      opacity: 0.34;
       filter: saturate(1.05);
     }
 
@@ -126,6 +126,7 @@
         rgba(247, 239, 224, 0.5) 65%,
         rgba(247, 239, 224, 0.95) 100%
       );
+      opacity: 0.2;
     }
 
     /* Botanical edge flourishes */
@@ -443,7 +444,7 @@
       position: absolute;
       inset: 0;
       content: '';
-      background-image: url("assets/backdrop.jpg");
+      background-image: url("assets/backdrop.png");
       background-size: cover;
       opacity: 0.3;
       z-index: 2;
@@ -730,7 +731,7 @@
     <!-- ==================== LEFT PAGE (8.5×11 in) ==================== -->
     <section class="page page-left" aria-label="Concordia Reference Left Page">
       <div class="header-backdrop" aria-hidden="true">
-        <img src="assets/backdrop.jpg" alt="" />
+        <img src="assets/backdrop.png" style="-webkit-transform: scaleX(-1);  transform: scaleX(-1);" alt="" />
       </div>
       <img class="corner tl" src="assets/corner-floral.png" alt="" />
       <img class="corner bl" src="assets/corner-floral.png" alt="" />
@@ -925,7 +926,7 @@
     <!-- ==================== RIGHT PAGE (8.5×11 in) ==================== -->
     <section class="page page-right" aria-label="Concordia Reference Right Page">
       <div class="header-backdrop" aria-hidden="true">
-        <img src="assets/backdrop.jpg" alt="" />
+        <img src="assets/backdrop.png" alt="" />
       </div>
       <img class="corner tr" src="assets/corner-floral.png" alt="" />
       <img class="corner tl" src="assets/corner-floral.png" alt="" />
