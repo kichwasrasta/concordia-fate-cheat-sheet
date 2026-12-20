@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Concordia — Fate RPG Player Reference Spread (22×8.5 in)</title>
+  <title>Concordia — Fate RPG Player Reference Spread (17×11 in)</title>
   <style>
     :root {
       --parchment: #f7efe0;
@@ -17,7 +17,6 @@
       --panel-bg: rgba(255, 251, 243, 0.92);
       --rule: 1.5px solid rgba(181, 132, 46, 0.72);
 
-      /* Outcome row colors */
       --fail-bg: #f6dedd;
       --tie-bg: #f9ecd2;
       --succ-bg: #e3eedf;
@@ -25,15 +24,19 @@
     }
 
     @page {
-      size: 22in 8.5in;
-      margin: 0.18in;
+      size: 17in 11in;
+      margin: 0.2in;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
 
     body {
       margin: 0;
-      padding: 14px;
+      padding: 16px;
       background: #1a1210;
       color: var(--ink);
       font-family: "Segoe UI", "Inter", system-ui, sans-serif;
@@ -41,12 +44,13 @@
       justify-content: center;
     }
 
+    /* 17×11 in minus 0.2in margins all around = 16.6×10.6 in */
     .spread {
       position: relative;
-      width: 21.64in;
-      height: 8.14in;
+      width: 16.6in;
+      height: 10.6in;
       display: grid;
-      grid-template-columns: 10.76in 0.12in 10.76in;
+      grid-template-columns: 8.24in 0.12in 8.24in;
       background:
         radial-gradient(circle at 22% 14%, rgba(232, 197, 116, 0.22), transparent 44%),
         radial-gradient(circle at 78% 86%, rgba(139, 30, 36, 0.14), transparent 48%),
@@ -69,25 +73,29 @@
 
     .page {
       position: relative;
-      padding: 0.26in 0.32in;
+      padding: 0.26in 0.28in;
       display: grid;
       gap: 0.1in;
+      height: 10.6in;
       overflow: hidden;
     }
 
+    /* Left page: Hero | Core+Loop+Dice+Ladder | Full-width 4 Actions | Monster Example */
     .page-left {
-      grid-template-rows: 1.56in 1fr 1.08in;
+      grid-template-rows: 1.95in minmax(0, 1fr) 2.55in 1.32in;
     }
 
+    /* Right page: Header | Aspects | Fate Points | Compels+Adv | Harm | Teamwork | Reminders */
     .page-right {
-      grid-template-rows: 0.56in 1.72in 1.32in 1.52in 1.18in 1.02in;
+      grid-template-rows: 0.78in auto auto auto auto auto auto;
+      align-content: space-between;
     }
 
     /* Mirrored floral corner flourishes */
     .corner {
       position: absolute;
-      width: 1.28in;
-      height: 1.28in;
+      width: 1.35in;
+      height: 1.35in;
       pointer-events: none;
       z-index: 15;
       opacity: 0.94;
@@ -97,21 +105,21 @@
     .corner.bl { bottom: 0; left: 0; transform: scaleY(-1); }
     .corner.br { bottom: 0; right: 0; transform: scale(-1, -1); }
 
-    /* Shared heading ribbon */
     .ribbon {
       background: linear-gradient(90deg, var(--crimson-deep), var(--crimson), var(--crimson-deep));
       color: #fff6e5;
       font-family: "Georgia", serif;
-      font-size: 9.8pt;
+      font-size: 9.6pt;
       font-weight: 700;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 3px;
       border: 1px solid var(--gold-bright);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      white-space: nowrap;
     }
 
     .panel {
@@ -124,12 +132,13 @@
       gap: 0.06in;
       position: relative;
       z-index: 2;
+      min-width: 0;
     }
 
-    /* LEFT TOP: Hero + Portraits */
+    /* LEFT TOP */
     .left-top {
       display: grid;
-      grid-template-columns: 4.55in 1fr;
+      grid-template-columns: 3.9in 1fr;
       gap: 0.1in;
       position: relative;
       z-index: 2;
@@ -139,7 +148,7 @@
       background: var(--panel-bg);
       border: var(--rule);
       border-radius: 5px;
-      padding: 0.12in 0.16in 0.12in 0.42in;
+      padding: 0.12in 0.14in 0.12in 0.36in;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -148,32 +157,33 @@
     .title-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
     .title-card h1 {
       margin: 0;
       font-family: "Georgia", serif;
-      font-size: 27pt;
+      font-size: 24pt;
       line-height: 1;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--crimson);
     }
 
     .title-card .sub {
-      margin: 3px 0 0;
-      font-size: 9.5pt;
+      margin: 4px 0 0;
+      font-size: 8.6pt;
       font-weight: 700;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.09em;
       color: var(--muted);
       text-transform: uppercase;
     }
 
     .title-card .tagline {
-      margin: 6px 0 0;
-      font-size: 8.1pt;
+      margin: 7px 0 0;
+      font-size: 7.8pt;
       color: var(--crimson-deep);
       font-weight: 600;
+      line-height: 1.25;
     }
 
     .hero-art {
@@ -193,7 +203,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.55;
+      opacity: 0.58;
     }
 
     .hero-art .portraits {
@@ -212,14 +222,14 @@
       filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
     }
 
-    /* LEFT MIDDLE: Core Idea + Play Loop | Dice + Ladder + Outcome | 4 Actions */
+    /* LEFT MIDDLE: 2 balanced columns */
     .left-mid {
       display: grid;
-      grid-template-columns: 3.15in 3.55in 1fr;
+      grid-template-columns: 3.45in 1fr;
       gap: 0.1in;
+      min-height: 0;
       position: relative;
       z-index: 2;
-      min-height: 0;
     }
 
     .left-col-stack {
@@ -237,7 +247,7 @@
       flex-direction: column;
       justify-content: space-between;
       height: 100%;
-      gap: 4px;
+      gap: 5px;
     }
 
     .loop-list li {
@@ -245,8 +255,8 @@
       grid-template-columns: 22px 1fr;
       gap: 7px;
       align-items: center;
-      font-size: 7.7pt;
-      line-height: 1.24;
+      font-size: 7.9pt;
+      line-height: 1.25;
     }
 
     .loop-badge {
@@ -262,16 +272,14 @@
       border: 1px solid var(--gold-bright);
     }
 
-    /* Fate Dice + Formula */
     .dice-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-top: 2px;
+      gap: 7px;
     }
 
     .die {
-      height: 44px;
+      height: 46px;
       border-radius: 7px;
       background: linear-gradient(145deg, #fffdf9, #ead8b7);
       border: 1.5px solid var(--gold);
@@ -283,36 +291,30 @@
     .formula-strip {
       background: var(--crimson);
       color: #fff6e5;
-      font-size: 7.8pt;
+      font-size: 8pt;
       font-weight: 700;
       text-align: center;
-      padding: 3px 6px;
+      padding: 4px 6px;
       border-radius: 3px;
       letter-spacing: 0.03em;
     }
 
-    .ladder-table {
+    .ladder-table, .outcome-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 7.2pt;
+      font-size: 7.4pt;
     }
 
     .ladder-table td {
-      padding: 1.5px 5px;
+      padding: 2px 5px;
       border-bottom: 1px solid rgba(181, 132, 46, 0.28);
     }
 
     .ladder-table td:first-child {
       font-weight: 700;
-      width: 34px;
+      width: 30px;
       background: rgba(139, 30, 36, 0.08);
       color: var(--crimson-deep);
-    }
-
-    .outcome-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 7.2pt;
     }
 
     .outcome-table th {
@@ -322,26 +324,26 @@
       text-align: left;
     }
 
-    .outcome-table td { padding: 2px 5px; border-top: 1px solid rgba(0,0,0,0.08); }
+    .outcome-table td { padding: 2.5px 5px; border-top: 1px solid rgba(0,0,0,0.08); }
     .row-fail td:first-child { background: var(--fail-bg); font-weight: 700; }
     .row-tie td:first-child { background: var(--tie-bg); font-weight: 700; }
     .row-succ td:first-child { background: var(--succ-bg); font-weight: 700; }
     .row-style td:first-child { background: var(--style-bg); font-weight: 700; }
 
-    /* 4 Actions Grid */
+    /* LEFT FULL-WIDTH: 4 Actions */
     .actions-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+      gap: 0.09in;
       height: 100%;
     }
 
     .action-col {
-      border: 1px solid rgba(181, 132, 46, 0.6);
-      border-radius: 4px;
+      border: 1px solid rgba(181, 132, 46, 0.65);
+      border-radius: 5px;
       background: #fffdf8;
       display: grid;
-      grid-template-rows: 48px 28px 1fr;
+      grid-template-rows: 62px 34px 1fr;
       overflow: hidden;
     }
 
@@ -350,18 +352,18 @@
       align-items: center;
       justify-content: center;
       background: radial-gradient(circle, rgba(232, 197, 116, 0.25), transparent 72%);
-      padding: 2px;
+      padding: 3px;
     }
 
     .action-medallion img {
-      max-height: 44px;
+      max-height: 56px;
       width: auto;
       object-fit: contain;
     }
 
     .action-head {
       text-align: center;
-      padding: 1px 2px;
+      padding: 2px 4px;
       border-top: 1px solid rgba(181, 132, 46, 0.4);
       border-bottom: 1px solid rgba(181, 132, 46, 0.4);
       background: rgba(139, 30, 36, 0.06);
@@ -369,53 +371,52 @@
 
     .action-head strong {
       display: block;
-      font-size: 7.2pt;
+      font-size: 8.2pt;
       color: var(--crimson);
       text-transform: uppercase;
     }
 
     .action-head span {
       display: block;
-      font-size: 6.1pt;
-      line-height: 1.05;
+      font-size: 6.8pt;
       color: var(--muted);
     }
 
     .action-outcomes {
       width: 100%;
       border-collapse: collapse;
-      font-size: 6.3pt;
-      line-height: 1.15;
+      font-size: 7pt;
+      line-height: 1.18;
     }
 
-    .action-outcomes td { padding: 2px 3px; border-top: 1px solid rgba(0,0,0,0.06); }
-    .action-outcomes td:first-child { width: 32px; font-weight: 700; }
+    .action-outcomes td { padding: 3px 4px; border-top: 1px solid rgba(0,0,0,0.06); }
+    .action-outcomes td:first-child { width: 42px; font-weight: 700; }
 
     /* LEFT BOTTOM: Monster Example */
     .example-box {
       display: grid;
-      grid-template-columns: 1.35in 1fr;
+      grid-template-columns: 1.5in 1fr;
       gap: 0.12in;
       align-items: center;
       background: var(--panel-bg);
       border: var(--rule);
       border-radius: 5px;
-      padding: 0.07in 0.12in;
+      padding: 0.08in 0.12in;
       position: relative;
       z-index: 2;
     }
 
     .example-box img {
       width: 100%;
-      height: 0.92in;
+      height: 1.1in;
       object-fit: contain;
     }
 
     .example-steps {
-      margin: 2px 0 0;
+      margin: 3px 0 0;
       padding-left: 16px;
-      font-size: 7.2pt;
-      line-height: 1.24;
+      font-size: 7.7pt;
+      line-height: 1.28;
     }
 
     /* RIGHT PAGE */
@@ -423,7 +424,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 0.35in 0 0.1in;
+      padding: 0 0.45in 0 0.12in;
       position: relative;
       z-index: 2;
     }
@@ -431,70 +432,68 @@
     .right-header h2 {
       margin: 0;
       font-family: "Georgia", serif;
-      font-size: 22pt;
-      letter-spacing: 0.06em;
+      font-size: 23pt;
+      letter-spacing: 0.05em;
       color: var(--crimson);
     }
 
     .right-header img {
-      height: 0.56in;
+      height: 0.74in;
       width: auto;
       object-fit: contain;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.28));
     }
 
     .aspects-grid {
       display: grid;
       grid-template-columns: 1.05fr 1fr 1fr;
-      gap: 0.09in;
-      height: 100%;
+      gap: 0.1in;
     }
 
     .fp-grid {
       display: grid;
       grid-template-columns: 1fr 1fr 1.15fr;
-      gap: 0.09in;
-      height: 100%;
+      gap: 0.1in;
+      align-items: center;
     }
 
     .compels-adv {
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 0.09in;
-      height: 100%;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 0.1in;
     }
 
     .harm-grid {
       display: grid;
-      grid-template-columns: 1.15fr 1.35fr 0.9fr 1fr;
-      gap: 0.08in;
-      height: 100%;
+      grid-template-columns: 1.12fr 1.35fr 0.9fr 1fr;
+      gap: 0.09in;
     }
 
     .team-grid {
       display: grid;
-      grid-template-columns: 0.95in 1fr 1fr 1fr;
-      gap: 0.08in;
+      grid-template-columns: 1in 1fr 1fr 1fr;
+      gap: 0.09in;
       align-items: center;
     }
 
     .team-grid img {
-      width: 0.92in;
-      height: 0.92in;
+      width: 0.95in;
+      height: 0.95in;
       object-fit: contain;
     }
 
     .reminders-grid {
       display: grid;
-      grid-template-columns: 0.92in 1fr;
-      gap: 0.1in;
+      grid-template-columns: 1.35in 1fr;
+      gap: 0.12in;
       align-items: center;
     }
 
     .mini-list {
       margin: 0;
       padding-left: 14px;
-      font-size: 7.2pt;
-      line-height: 1.24;
+      font-size: 7.7pt;
+      line-height: 1.28;
     }
 
     .stress-box {
@@ -505,12 +504,20 @@
       display: inline-block;
       background: #fff;
       margin-right: 2px;
+      vertical-align: middle;
     }
 
     .skills-inline {
-      font-size: 7.1pt;
-      line-height: 1.25;
+      font-size: 7.3pt;
+      line-height: 1.28;
       color: var(--muted);
+    }
+
+    .subhead {
+      font-size: 7.9pt;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 2px;
     }
 
     @media print {
@@ -521,7 +528,7 @@
 </head>
 <body>
   <main class="spread">
-    <!-- LEFT PAGE (11×8.5 in) -->
+    <!-- LEFT PAGE (8.5×11 in) -->
     <section class="page page-left" aria-label="Concordia Reference Left Page">
       <img class="corner tl" src="assets/corner-floral.png" alt="" />
       <img class="corner bl" src="assets/corner-floral.png" alt="" />
@@ -529,8 +536,7 @@
       <div class="left-top">
         <div class="title-card">
           <div class="title-row">
-            <!-- Inline SVG Compass Star -->
-            <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
               <polygon points="32,2 38,26 62,32 38,38 32,62 26,38 2,32 26,26" fill="#8b1e24" stroke="#b5842e" stroke-width="2.5"/>
               <polygon points="32,12 36,28 52,32 36,36 32,52 28,36 12,32 28,28" fill="#e8c574"/>
               <circle cx="32" cy="32" r="4" fill="#5a1116"/>
@@ -556,7 +562,7 @@
         <div class="left-col-stack">
           <div class="panel">
             <div class="ribbon">The Core Idea</div>
-            <p style="margin:0; font-size:7.3pt; line-height:1.25;">
+            <p style="margin:0; font-size:7.8pt; line-height:1.3;">
               Describe what your character does. <strong>Fiction comes first.</strong> Aspects state truths; skills show capability. Roll only when uncertainty makes the story interesting.
             </p>
           </div>
@@ -566,7 +572,7 @@
             <ol class="loop-list">
               <li><span class="loop-badge">1</span><span><strong>Describe your action.</strong> Say what you are trying to accomplish and how.</span></li>
               <li><span class="loop-badge">2</span><span><strong>Decide if a roll is needed.</strong> If nothing meaningful stops you, it happens.</span></li>
-              <li><span class="loop-badge">3</span><span><strong>Choose action &amp; skill.</strong> Pick the action and skill (or + Field modifier).</span></li>
+              <li><span class="loop-badge">3</span><span><strong>Choose action &amp; skill.</strong> Pick the action and skill (+ Field modifier if magical).</span></li>
               <li><span class="loop-badge">4</span><span><strong>Roll.</strong> Roll 4 Fate Dice, add your skill, and any modifiers or stunts.</span></li>
               <li><span class="loop-badge">5</span><span><strong>Compare to opposition.</strong> Shifts determine your outcome.</span></li>
               <li><span class="loop-badge">6</span><span><strong>Return to the fiction.</strong> Describe what the result means in the story.</span></li>
@@ -576,20 +582,12 @@
 
         <div class="left-col-stack">
           <div class="panel">
-            <div class="ribbon">Fate Dice (4dF)</div>
+            <div class="ribbon">Fate Dice (4dF) &amp; Outcomes</div>
             <div class="dice-row">
-              <div class="die">
-                <svg width="24" height="24" viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="3" rx="1.5" fill="#5a1116"/></svg>
-              </div>
-              <div class="die">
-                <svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5" fill="none" stroke="#5a443b" stroke-width="2.5"/></svg>
-              </div>
-              <div class="die">
-                <svg width="24" height="24" viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="3" rx="1.5" fill="#8b1e24"/><rect x="10.5" y="4" width="3" height="16" rx="1.5" fill="#8b1e24"/></svg>
-              </div>
-              <div class="die">
-                <svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,3 15,9 21,12 15,15 12,21 9,15 3,12 9,9" fill="#b5842e"/></svg>
-              </div>
+              <div class="die"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="3" rx="1.5" fill="#5a1116"/></svg></div>
+              <div class="die"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5" fill="none" stroke="#5a443b" stroke-width="2.5"/></svg></div>
+              <div class="die"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="3" rx="1.5" fill="#8b1e24"/><rect x="10.5" y="4" width="3" height="16" rx="1.5" fill="#8b1e24"/></svg></div>
+              <div class="die"><svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,3 15,9 21,12 15,15 12,21 9,15 3,12 9,9" fill="#b5842e"/></svg></div>
             </div>
             <div class="formula-strip">Effort = 4dF + Skill + Modifiers (Fields / Stunts)</div>
             <table class="outcome-table">
@@ -616,53 +614,53 @@
             </table>
           </div>
         </div>
+      </div>
 
-        <div class="panel">
-          <div class="ribbon">The Four Actions</div>
-          <div class="actions-4">
-            <div class="action-col">
-              <div class="action-medallion"><img src="assets/action-overcome.png" alt="Overcome" /></div>
-              <div class="action-head"><strong>Overcome</strong><span>Bypass obstacle</span></div>
-              <table class="action-outcomes">
-                <tr class="row-fail"><td>Fail</td><td>Major cost.</td></tr>
-                <tr class="row-tie"><td>Tie</td><td>Minor cost/boost.</td></tr>
-                <tr class="row-succ"><td>Succeed</td><td>Goal met.</td></tr>
-                <tr class="row-style"><td>Style</td><td>Goal + boost.</td></tr>
-              </table>
-            </div>
+      <div class="panel">
+        <div class="ribbon">The Four Actions</div>
+        <div class="actions-4">
+          <div class="action-col">
+            <div class="action-medallion"><img src="assets/action-overcome.png" alt="Overcome" /></div>
+            <div class="action-head"><strong>Overcome</strong><span>Bypass an obstacle</span></div>
+            <table class="action-outcomes">
+              <tr class="row-fail"><td>Fail</td><td>Major cost or fail.</td></tr>
+              <tr class="row-tie"><td>Tie</td><td>Minor cost / boost.</td></tr>
+              <tr class="row-succ"><td>Succeed</td><td>Goal accomplished.</td></tr>
+              <tr class="row-style"><td>Style</td><td>Goal + a boost.</td></tr>
+            </table>
+          </div>
 
-            <div class="action-col">
-              <div class="action-medallion"><img src="assets/action-advantage.png" alt="Create an Advantage" /></div>
-              <div class="action-head"><strong>Advantage</strong><span>New aspect</span></div>
-              <table class="action-outcomes">
-                <tr class="row-fail"><td>Fail</td><td>Foe gets invoke.</td></tr>
-                <tr class="row-tie"><td>Tie</td><td>Boost only.</td></tr>
-                <tr class="row-succ"><td>Succeed</td><td>Aspect + 1 free.</td></tr>
-                <tr class="row-style"><td>Style</td><td>Aspect + 2 free.</td></tr>
-              </table>
-            </div>
+          <div class="action-col">
+            <div class="action-medallion"><img src="assets/action-advantage.png" alt="Create an Advantage" /></div>
+            <div class="action-head"><strong>Create Advantage</strong><span>New aspect / info</span></div>
+            <table class="action-outcomes">
+              <tr class="row-fail"><td>Fail</td><td>Foe gets free invoke.</td></tr>
+              <tr class="row-tie"><td>Tie</td><td>Gain a boost only.</td></tr>
+              <tr class="row-succ"><td>Succeed</td><td>Aspect + 1 free invoke.</td></tr>
+              <tr class="row-style"><td>Style</td><td>Aspect + 2 free invokes.</td></tr>
+            </table>
+          </div>
 
-            <div class="action-col">
-              <div class="action-medallion"><img src="assets/action-attack.png" alt="Attack" /></div>
-              <div class="action-head"><strong>Attack</strong><span>Direct harm</span></div>
-              <table class="action-outcomes">
-                <tr class="row-fail"><td>Fail</td><td>No hit.</td></tr>
-                <tr class="row-tie"><td>Tie</td><td>Gain a boost.</td></tr>
-                <tr class="row-succ"><td>Succeed</td><td>Hit = shifts.</td></tr>
-                <tr class="row-style"><td>Style</td><td>Hit −1 + boost.</td></tr>
-              </table>
-            </div>
+          <div class="action-col">
+            <div class="action-medallion"><img src="assets/action-attack.png" alt="Attack" /></div>
+            <div class="action-head"><strong>Attack</strong><span>Direct conflict harm</span></div>
+            <table class="action-outcomes">
+              <tr class="row-fail"><td>Fail</td><td>No hit.</td></tr>
+              <tr class="row-tie"><td>Tie</td><td>Gain a boost.</td></tr>
+              <tr class="row-succ"><td>Succeed</td><td>Hit = shifts.</td></tr>
+              <tr class="row-style"><td>Style</td><td>Hit −1 + a boost.</td></tr>
+            </table>
+          </div>
 
-            <div class="action-col">
-              <div class="action-medallion"><img src="assets/action-defend.png" alt="Defend" /></div>
-              <div class="action-head"><strong>Defend</strong><span>Block / resist</span></div>
-              <table class="action-outcomes">
-                <tr class="row-fail"><td>Fail</td><td>Foe succeeds.</td></tr>
-                <tr class="row-tie"><td>Tie</td><td>Tie result.</td></tr>
-                <tr class="row-succ"><td>Succeed</td><td>Stop action.</td></tr>
-                <tr class="row-style"><td>Style</td><td>Stop + boost.</td></tr>
-              </table>
-            </div>
+          <div class="action-col">
+            <div class="action-medallion"><img src="assets/action-defend.png" alt="Defend" /></div>
+            <div class="action-head"><strong>Defend</strong><span>Block or resist</span></div>
+            <table class="action-outcomes">
+              <tr class="row-fail"><td>Fail</td><td>Opposing action hits.</td></tr>
+              <tr class="row-tie"><td>Tie</td><td>Tie result applies.</td></tr>
+              <tr class="row-succ"><td>Succeed</td><td>Stop the action.</td></tr>
+              <tr class="row-style"><td>Style</td><td>Stop action + boost.</td></tr>
+            </table>
           </div>
         </div>
       </div>
@@ -685,7 +683,7 @@
     <!-- CENTER SPINE -->
     <div class="spine" aria-hidden="true"></div>
 
-    <!-- RIGHT PAGE (11×8.5 in) -->
+    <!-- RIGHT PAGE (8.5×11 in) -->
     <section class="page page-right" aria-label="Concordia Reference Right Page">
       <img class="corner tr" src="assets/corner-floral.png" alt="" />
       <img class="corner br" src="assets/corner-floral.png" alt="" />
@@ -699,7 +697,7 @@
         <div class="ribbon">Aspects &amp; Fields</div>
         <div class="aspects-grid">
           <div>
-            <p style="margin:0 0 3px; font-size:7.2pt; line-height:1.22;">
+            <p style="margin:0 0 3px; font-size:7.7pt; line-height:1.25;">
               <strong>Aspects are always true.</strong> Grant permission or narrative truth even without spending Fate Points.
             </p>
             <ul class="mini-list">
@@ -710,7 +708,7 @@
           </div>
 
           <div>
-            <div style="font-size:7.2pt; font-weight:700; color:var(--crimson); margin-bottom:2px;">Invoke an Aspect (1 FP or Free)</div>
+            <div class="subhead">Invoke an Aspect (1 FP or Free)</div>
             <ul class="mini-list">
               <li><strong>+2</strong> to a roll</li>
               <li><strong>Reroll</strong> all four Fate dice</li>
@@ -719,8 +717,8 @@
           </div>
 
           <div>
-            <div style="font-size:7.2pt; font-weight:700; color:var(--crimson); margin-bottom:2px;">Free Invokes &amp; Boosts</div>
-            <p style="margin:0; font-size:7.1pt; line-height:1.22;">
+            <div class="subhead">Free Invokes &amp; Boosts</div>
+            <p style="margin:0; font-size:7.6pt; line-height:1.26;">
               Free invokes cost no FP and can pass to allies. <strong>Boosts</strong> are temporary 1-use free invokes that vanish once used or when the scene shifts.
             </p>
           </div>
@@ -731,17 +729,17 @@
         <div class="ribbon">Fate Points</div>
         <div class="fp-grid">
           <div>
-            <div style="font-size:7.2pt; font-weight:700; color:var(--crimson);">Spend Fate Points To</div>
+            <div class="subhead">Spend Fate Points To</div>
             <ul class="mini-list">
               <li>Invoke an aspect (+2, reroll, or +2 difficulty)</li>
               <li>Borrow a Field: treat Exposed as Trained (+0)</li>
               <li>Declare a story detail in play</li>
             </ul>
-            <div style="font-size:6.8pt; color:var(--muted); margin-top:2px;"><strong>Refresh:</strong> Start at 3 (keep higher if ending above).</div>
+            <div style="font-size:7.2pt; color:var(--muted); margin-top:3px;"><strong>Refresh:</strong> Start at 3 (keep higher if ending above).</div>
           </div>
 
           <div>
-            <div style="font-size:7.2pt; font-weight:700; color:var(--crimson);">Earn Fate Points From</div>
+            <div class="subhead">Earn Fate Points From</div>
             <ul class="mini-list">
               <li>Accepting compels</li>
               <li>Hostile invokes at end of scene</li>
@@ -749,9 +747,8 @@
             </ul>
           </div>
 
-          <!-- Inline SVG Fate Point Cycle -->
           <div style="display:flex; align-items:center; justify-content:center;">
-            <svg width="260" height="86" viewBox="0 0 260 86" aria-label="Fate Point Cycle">
+            <svg width="240" height="84" viewBox="0 0 260 86" aria-label="Fate Point Cycle">
               <rect x="4" y="6" width="96" height="32" rx="5" fill="#fff6e5" stroke="#8b1e24" stroke-width="1.5"/>
               <text x="52" y="20" text-anchor="middle" font-size="8.5" font-weight="700" fill="#5a1116">Aspects Create</text>
               <text x="52" y="31" text-anchor="middle" font-size="8.5" font-weight="700" fill="#5a1116">Complications</text>
@@ -777,13 +774,13 @@
         <div class="compels-adv">
           <div>
             <div class="ribbon">Compels</div>
-            <p style="margin:3px 0 0; font-size:7.1pt; line-height:1.24;">
+            <p style="margin:4px 0 0; font-size:7.6pt; line-height:1.28;">
               When an aspect complicates your life: <strong>Accept</strong> (take complication + 1 FP) or <strong>Refuse</strong> (spend 1 FP &amp; explain how).
             </p>
           </div>
           <div>
             <div class="ribbon">Create an Advantage — Use It Often</div>
-            <ul class="mini-list">
+            <ul class="mini-list" style="margin-top:4px;">
               <li>Discover weaknesses • Decipher rituals • Distract rivals</li>
               <li>Bank free invokes or potions (1 action, no roll)</li>
             </ul>
@@ -795,15 +792,15 @@
         <div class="ribbon">Stress, Consequences &amp; Recovery</div>
         <div class="harm-grid">
           <div>
-            <div style="font-size:7.2pt; font-weight:700; color:var(--crimson);">Stress (1-pt)</div>
-            <div style="font-size:6.9pt; margin-top:2px;">
+            <div class="subhead">Stress (1-pt)</div>
+            <div style="font-size:7.4pt; line-height:1.65;">
               Phys: <span class="stress-box"></span><span class="stress-box"></span><span class="stress-box"></span><span class="stress-box"></span><br/>
               Ment: <span class="stress-box"></span><span class="stress-box"></span><span class="stress-box"></span><span class="stress-box"></span>
             </div>
           </div>
 
           <div>
-            <div style="font-size:7.2pt; font-weight:700; color:var(--crimson);">Consequences &amp; Magic Healing</div>
+            <div class="subhead">Consequences &amp; Magic Healing</div>
             <ul class="mini-list">
               <li><strong>Mild (2):</strong> 1 scene (Magic: Instant)</li>
               <li><strong>Moderate (4):</strong> 1 session (Magic: 1 scene)</li>
@@ -812,15 +809,15 @@
           </div>
 
           <div>
-            <div style="font-size:7.2pt; font-weight:700; color:var(--crimson);">Taken Out</div>
-            <p style="margin:2px 0 0; font-size:6.8pt; line-height:1.2;">
+            <div class="subhead">Taken Out</div>
+            <p style="margin:2px 0 0; font-size:7.3pt; line-height:1.24;">
               Nonlethal by default. Opposition sets outcome within boundaries.
             </p>
           </div>
 
           <div>
-            <div style="font-size:7.2pt; font-weight:700; color:var(--crimson);">Concede</div>
-            <p style="margin:2px 0 0; font-size:6.8pt; line-height:1.2;">
+            <div class="subhead">Concede</div>
+            <p style="margin:2px 0 0; font-size:7.3pt; line-height:1.24;">
               Before dice roll: negotiate exit; earn 1 FP + 1 per consequence.
             </p>
           </div>
@@ -831,16 +828,16 @@
         <div class="team-grid">
           <img src="assets/astrolabe.png" alt="Brass astrolabe and armillary globe" />
           <div>
-            <div style="font-size:7.2pt; font-weight:700; color:var(--crimson);">Combine Skills</div>
-            <p style="margin:2px 0 0; font-size:6.9pt; line-height:1.2;">Helpers at +1 give free invokes; capped at lead skill.</p>
+            <div class="subhead">Combine Skills</div>
+            <p style="margin:2px 0 0; font-size:7.4pt; line-height:1.24;">Helpers at +1 give free invokes; capped at lead skill.</p>
           </div>
           <div>
-            <div style="font-size:7.2pt; font-weight:700; color:var(--crimson);">Create Advantage</div>
-            <p style="margin:2px 0 0; font-size:6.9pt; line-height:1.2;">Bank situation aspects &amp; clues for allies.</p>
+            <div class="subhead">Create Advantage</div>
+            <p style="margin:2px 0 0; font-size:7.4pt; line-height:1.24;">Bank situation aspects &amp; clues for allies.</p>
           </div>
           <div>
-            <div style="font-size:7.2pt; font-weight:700; color:var(--crimson);">Conflicts &amp; Milestones</div>
-            <p style="margin:2px 0 0; font-size:6.9pt; line-height:1.2;">Contests, Challenges, Conflicts. Breakthroughs raise a Field.</p>
+            <div class="subhead">Conflicts &amp; Milestones</div>
+            <p style="margin:2px 0 0; font-size:7.4pt; line-height:1.24;">Contests, Challenges, Conflicts. Breakthroughs raise a Field.</p>
           </div>
         </div>
       </div>
@@ -848,7 +845,7 @@
       <div class="panel">
         <div class="reminders-grid">
           <div class="ribbon" style="justify-content:center; text-align:center;">Quick Reminders</div>
-          <div style="font-size:7.2pt; line-height:1.3;">
+          <div style="font-size:7.7pt; line-height:1.3;">
             <strong>State intent &amp; approach</strong> • <strong>Let failure change the situation</strong> • <strong>Share free invokes</strong> • <strong>Compels complicate; never stop play</strong>
           </div>
         </div>
