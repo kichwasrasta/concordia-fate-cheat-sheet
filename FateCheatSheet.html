@@ -292,6 +292,9 @@
       gap: 6px;
       flex-shrink: 0;
       align-items: center;
+      bbackground: linear-gradient(145deg, #fffdf9, #ead8b7);
+      bbox-shadow: inset 0 1px 0 #fff, 0 2px 4px rgba(36, 23, 20, 0.2);
+      bborder: 1.5px solid var(--gold);
     }
 
     .die {
@@ -300,13 +303,10 @@
       max-height: 62px;
       justify-self: center;
       border-radius: 7px;
-      background: linear-gradient(145deg, #fffdf9, #ead8b7);
-      border: 1.5px solid var(--gold);
-      box-shadow: inset 0 1px 0 #fff, 0 2px 4px rgba(36, 23, 20, 0.2);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 2px;
+      padding: 0px;
       overflow: hidden;
     }
 
@@ -315,6 +315,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      object-fit: cover; border-radius: 6px;
     }
 
     /* Fix "Q" clipping in Quick Reminders */
